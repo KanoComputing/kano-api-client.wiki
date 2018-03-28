@@ -41,33 +41,46 @@ getter = query => {
   return new Promise(function (resolve, reject) {
     query.split(".").reduce((db,val) => {
       return db.get(val)
-    }, gun).val(resolve)
+    }, gun).val(data => {
+      
+      if (data) { 
+        resolve(data)
+      } else {
+debugger
+        // fetch data
+        data = "demo data not fetched : " + query
+        // save all data returned
+        query.split(".").reduce((db,val) => {
+          return db.get(val)
+        }, gun).put(data)
+        
+        resolve(data)
+      }
+    })
   })
 }
 setter = (query, valueToSet) => {
-  return new Promise(function (resolve, reject) {
-    var oldValue
-    var newValue
-    getter(query).then(data => {
-      oldValue = data
-    }).then( _ => {
-      return query.split(".").reduce((db,val) => {
-        return db.get(val)
-      }, gun).put(valueToSet)
-    }).then( _ => {
-      return getter(query).then(data => {
-        newValue = data
-      })
-    }).then( _ => {
-      if (JSON.stringify(newValue) !== JSON.stringify(oldValue)) {
-        // add to postList
-        console.log("push to server", newValue)
-      } else {
-        console.log("Do not push", newValue)
-      }
-    }).then( _ => {
-      return newValue
+  var oldValue
+  var newValue
+  return getter(query).then(data => {
+    oldValue = data
+  }).then( _ => {
+    return query.split(".").reduce((db,val) => {
+      return db.get(val)
+    }, gun).put(valueToSet)
+  }).then( _ => {
+    return getter(query).then(data => {
+      newValue = data
     })
+  }).then( _ => {
+    if (JSON.stringify(newValue) !== JSON.stringify(oldValue)) {
+      // add to postList
+      console.log("push to server", newValue)
+    } else {
+      console.log("Do not push", newValue)
+    }
+  }).then( _ => {
+    return newValue
   })
 }
 
@@ -79,9 +92,9 @@ var russell = {name: "Russell", is: "Full stack butterfly"}
 var marcus = {boss: russell}
 russell.slave = marcus
 
+setter('marcus.is',"making a cache")
 // partial updates merge with existing data!
 setter('marcus', marcus)
-setter('marcus.is',"making a cache")
 
 getter("marcus.boss")
 getter("marcus.boss.slave.boss.is")
