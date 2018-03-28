@@ -42,10 +42,7 @@ getter = query => {
     query.split(".").reduce((db,val) => {
       return db.get(val)
     }, gun).val(data => {
-      
-      if (data) { 
-        resolve(data)
-      } else {
+      if (data === undefined) { 
 debugger
         // fetch data
         data = "demo data not fetched : " + query
@@ -53,9 +50,11 @@ debugger
         query.split(".").reduce((db,val) => {
           return db.get(val)
         }, gun).put(data)
-        
-        resolve(data)
       }
+      // if (time to update) {  
+        
+      // }
+      resolve(data)
     })
   })
 }
