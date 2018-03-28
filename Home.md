@@ -36,21 +36,26 @@ onIdle(5000,1000).then(APIsync)
 
 ```
 var gun = Gun()
-gun.get('mark').put({
-  name: "Mark",
-  email: "mark@gunDB.io",
-});
-var cat = {name: "Fluffy", species: "kitty"}
-var mark = {boss: cat}
-cat.slave = mark
+
+gun.get('marcus').put({
+  name: "Marcus",
+  email: "marcus@kano.me",
+})
+var russell = {name: "Russell", is: "full stack butterfly"}
+var marcus = {boss: russell}
+russell.slave = marcus
 
 // partial updates merge with existing data!
-gun.get('mark').put(mark)
-query = "mark.boss.slave.boss.slave"
+gun.get('marcus').put(marcus)
 
-query.split(".").reduce((db,val) => {
-  return db.get(val)
-}, gun).val(function(data){
-  console.log(query, data);
-})
+getter = query => {
+  query.split(".").reduce((db,val) => {
+    return db.get(val)
+  }, gun).val((data) => {
+    console.log(query, data)
+  })
+}
+
+getter("marcus.boss.slave.boss")
+getter("marcus.boss.slave.boss.is")
 ```
