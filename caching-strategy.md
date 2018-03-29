@@ -43,7 +43,7 @@ in this example:
   Will not cache the user's email.
   The analytics will only be sent every 5 minutes unless the user is logging out
   When the analytics have been successfully sunk they will be deleted from the cache.
-  
+  If the share hasn't been read for five days it will be deleted from the cache.
 
 Everything else will be cache
 
