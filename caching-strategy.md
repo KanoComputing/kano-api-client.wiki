@@ -12,9 +12,9 @@ I'm thinking the  caching strategy could be an object with this structure:
       * event
         * seconds / true / false
 
-** "path" **
+## "path"
 a dot(.) separated list of alphanumeric characters and anything that starts with that it an empty string signifies default
-** "event" **
+## "event"
 notWrittenToIn, notReadFromIn, login, logout, share, close
 
 p.s. In the future as well as cache and sync I'd like to add decrypt and encrypt
