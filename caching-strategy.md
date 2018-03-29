@@ -45,6 +45,6 @@ in this example:
   When the analytics have been successfully sunk they will be deleted from the cache.
   If the share hasn't been read for five days it will be deleted from the cache.
 
-Everything else will be cache
+Everything else will be cache indefinitely and sync immediately (on idle). 
 
 p.s. In the future as well as cache and sync I'd like to add decrypt and encrypt
