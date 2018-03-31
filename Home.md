@@ -9,4 +9,4 @@ set
 * check gundb if diff  ✔
   * set gundb  ✔
   * add to postList
-  * onIdle(5000,1000).then(APIsync(postList))
+  * onIdle(5000,1000).then(API.sync(postList))
